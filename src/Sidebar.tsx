@@ -15,7 +15,7 @@ interface SidebarProps {
   handleRandomTask: () => void;
   tasks: Task[];
   sidebarOpen: boolean;
-  setSidebarOpen: (open: boolean) => void; // ✅ Added
+  setSidebarOpen: (open: boolean) => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -24,16 +24,14 @@ const Sidebar: React.FC<SidebarProps> = ({
   handleRandomTask,
   tasks,
   sidebarOpen,
-  setSidebarOpen // ✅ Destructure
+  setSidebarOpen
 }) => {
   const todayTasksCount = tasks.filter(
     t => !t.completed && new Date(t.dueDate).toDateString() === new Date().toDateString()
   ).length;
 
   const closeOnMobile = () => {
-    if (window.innerWidth < 768) {
-      setSidebarOpen(false);
-    }
+    if (window.innerWidth < 768) setSidebarOpen(false);
   };
 
   return (
